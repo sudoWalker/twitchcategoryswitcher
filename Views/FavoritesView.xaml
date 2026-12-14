@@ -1,0 +1,48 @@
+﻿<UserControl x:Class="TwitchCategorySwitcher.Views.FavoritesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:TwitchCategorySwitcher.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28,24,28,30">
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource SearchTwitchCategory}" Style="{StaticResource SectionHeadingStyle}" />
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="10" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <TextBox Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldTextBoxStyle}" />
+                        <Button Grid.Column="2" Content="{DynamicResource SearchTwitchCategory}" Command="{Binding SearchCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}" />
+                    </Grid>
+                    <ListBox ItemsSource="{Binding Results}" SelectedItem="{Binding SelectedCategory}" DisplayMemberPath="Name"
+                             Height="120" Margin="0,10,0,10" Background="{DynamicResource SurfaceRaisedBrush}"
+                             Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="{DynamicResource BorderBrush}" />
+                    <Button Content="{DynamicResource AddFavorite}" Command="{Binding AddCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Left" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardStyle}"
+                    Visibility="{Binding State.Settings.FavoriteCategories.Count, Converter={StaticResource ZeroCountVisibilityConverter}}">
+                <controls:EmptyState Icon="&#xE734;" Heading="{DynamicResource FavoritesEmpty}" Detail="{DynamicResource FavoritesDescription}" />
+            </Border>
+            <ItemsControl ItemsSource="{Binding State.Settings.FavoriteCategories}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,8" Padding="14">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="150" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="8" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="{Binding Id}" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center" />
+                                <Button Grid.Column="2" Content="{DynamicResource SetNow}" Style="{StaticResource PrimaryButtonStyle}"
+                                        Command="{Binding DataContext.SetCategoryCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}" ToolTip="{DynamicResource SetNowHint}" />
+                                <Button Grid.Column="4" Content="{DynamicResource Remove}" Style="{StaticResource SecondaryButtonStyle}"
+                                        Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

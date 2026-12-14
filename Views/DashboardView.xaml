@@ -1,0 +1,177 @@
+<UserControl x:Class="TwitchCategorySwitcher.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28,24,28,30">
+            <TextBlock Text="{DynamicResource AccountOverview}" Style="{StaticResource EyebrowTextStyle}" Margin="0,0,0,10" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="14" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <Grid>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="44" Height="44" CornerRadius="22" Background="{DynamicResource SurfaceRaisedBrush}">
+                                    <Grid>
+                                        <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="20"
+                                                   Foreground="{DynamicResource TwitchBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <Image Source="{Binding State.TwitchAccount.ProfileImageUrl}" Stretch="UniformToFill" />
+                                    </Grid>
+                                </Border>
+                                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource TwitchAccount}" Style="{StaticResource SectionHeadingStyle}" />
+                                    <TextBlock Text="{Binding State.TwitchDisplayName}" Style="{StaticResource MutedTextStyle}" FontSize="12" />
+                                </StackPanel>
+                            </StackPanel>
+                            <Ellipse Width="8" Height="8" Fill="{DynamicResource TextMutedBrush}" HorizontalAlignment="Right" VerticalAlignment="Top" />
+                        </Grid>
+                        <TextBlock Text="{DynamicResource TwitchConnectionHint}" Style="{StaticResource MutedTextStyle}" FontSize="12" Margin="0,18,0,12" />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="{DynamicResource Connect}" Style="{StaticResource PrimaryButtonStyle}"
+                                    Command="{Binding ConnectTwitchCommand}" ToolTip="{DynamicResource TwitchConnectionHint}" Margin="0,0,8,0" />
+                            <Button Content="{DynamicResource Disconnect}" Style="{StaticResource SecondaryButtonStyle}"
+                                    Command="{Binding DisconnectTwitchCommand}" IsEnabled="{Binding State.HasTwitchAccount}" ToolTip="{DynamicResource Disconnect}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <Grid>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="44" Height="44" CornerRadius="22" Background="{DynamicResource SurfaceRaisedBrush}">
+                                    <Grid>
+                                        <TextBlock Text="&#xE8F1;" FontFamily="Segoe MDL2 Assets" FontSize="20"
+                                                   Foreground="{DynamicResource SteamBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <Image Source="{Binding State.SteamAccount.ProfileImageUrl}" Stretch="UniformToFill" />
+                                    </Grid>
+                                </Border>
+                                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource SteamAccount}" Style="{StaticResource SectionHeadingStyle}" />
+                                    <TextBlock Text="{Binding State.SteamDisplayName}" Style="{StaticResource MutedTextStyle}" FontSize="12" />
+                                </StackPanel>
+                            </StackPanel>
+                            <Ellipse Width="8" Height="8" Fill="{DynamicResource TextMutedBrush}" HorizontalAlignment="Right" VerticalAlignment="Top" />
+                        </Grid>
+                        <TextBlock Text="{DynamicResource SteamConnectionHint}" Style="{StaticResource MutedTextStyle}" FontSize="12" Margin="0,18,0,12" />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="{DynamicResource Connect}" Style="{StaticResource SecondaryButtonStyle}"
+                                    Command="{Binding ConnectSteamCommand}" ToolTip="{DynamicResource SteamConnectionHint}" Margin="0,0,8,0" />
+                            <Button Content="{DynamicResource Disconnect}" Style="{StaticResource SecondaryButtonStyle}"
+                                    Command="{Binding DisconnectSteamCommand}" IsEnabled="{Binding State.HasSteamAccount}" ToolTip="{DynamicResource Disconnect}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid Margin="0,18,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.35*" />
+                    <ColumnDefinition Width="14" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource CurrentGame}" Style="{StaticResource SectionHeadingStyle}" />
+                        <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                            <Border Width="94" Height="120" CornerRadius="10" Background="{DynamicResource SurfaceRaisedBrush}">
+                                <Grid>
+                                    <TextBlock Text="&#xE8B7;" FontFamily="Segoe MDL2 Assets" FontSize="30"
+                                               Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <Image Source="{Binding State.CurrentGameCoverUrl}" Stretch="UniformToFill" />
+                                </Grid>
+                            </Border>
+                            <StackPanel Margin="17,7,0,0">
+                                <TextBlock Text="{Binding State.GameDisplayName}" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding State.GameStateDisplayName}" Style="{StaticResource MutedTextStyle}" Margin="0,6,0,0" />
+                                <TextBlock Text="{DynamicResource DetectionHint}" Style="{StaticResource MutedTextStyle}"
+                                           MaxWidth="300" Margin="0,12,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource CurrentCategory}" Style="{StaticResource SectionHeadingStyle}" />
+                        <TextBlock Text="{Binding State.CategoryDisplayName}" FontSize="17" FontWeight="SemiBold" Margin="0,18,0,0" />
+                        <TextBlock Text="{Binding State.TwitchDisplayName}" Style="{StaticResource MutedTextStyle}" FontSize="12" Margin="0,5,0,0" />
+                        <Separator Margin="0,15" Background="{DynamicResource BorderBrush}" />
+                        <TextBlock Text="{DynamicResource SearchTwitchCategory}" Style="{StaticResource MutedTextStyle}" FontSize="11" Margin="0,0,0,6" />
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="8" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                            <TextBox Text="{Binding CategoryQuery, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource FieldTextBoxStyle}" ToolTip="{DynamicResource SearchTwitchCategory}" />
+                            <Button Grid.Column="2" Content="{DynamicResource SearchTwitchCategory}"
+                                    Command="{Binding SearchCategoriesCommand}" Style="{StaticResource SecondaryButtonStyle}" />
+                        </Grid>
+                        <ComboBox Height="40" Margin="0,8,0,0" ItemsSource="{Binding CategoryResults}"
+                                  SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
+                                  ToolTip="{DynamicResource CurrentCategory}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate><TextBlock Text="{Binding Name}" /></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock Text="{Binding CategorySearchStatus}" Style="{StaticResource MutedTextStyle}"
+                                   FontSize="11" Margin="0,6,0,0" TextWrapping="Wrap" />
+                        <Button Content="{DynamicResource SetNow}" Command="{Binding SetCategoryCommand}"
+                                Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Left"
+                                Margin="0,10,0,0" ToolTip="{DynamicResource SetNowHint}" />
+                        <Separator Margin="0,15" Background="{DynamicResource BorderBrush}" />
+                        <CheckBox Content="{DynamicResource AutomaticSwitching}" IsChecked="{Binding State.Settings.AutomaticSwitchingEnabled, Mode=OneWay}"
+                                  Command="{Binding ToggleAutomaticSwitchingCommand}" ToolTip="{DynamicResource AutomaticSwitchingHint}" Margin="0,0,0,9" />
+                        <CheckBox Content="{DynamicResource CategoryLock}" IsChecked="{Binding State.Settings.CategoryLocked, Mode=OneWay}"
+                                  Command="{Binding ToggleCategoryLockCommand}" ToolTip="{DynamicResource CategoryLockHint}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <WrapPanel Margin="0,18,0,0">
+                <Border Style="{StaticResource CardStyle}" Width="230" Margin="0,0,14,14">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource MonitoringLabel}" Style="{StaticResource MutedTextStyle}" FontSize="12" />
+                        <TextBlock Text="{Binding State.MonitoringDisplayName}" FontSize="22" FontWeight="SemiBold" Margin="0,8,0,0" />
+                        <Button Content="{DynamicResource ToggleMonitoring}" Command="{Binding ToggleMonitoringCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}" Margin="0,10,0,0" ToolTip="{DynamicResource DetectionHint}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardStyle}" Width="230" Margin="0,0,14,14">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource SwitchCountdown}" Style="{StaticResource MutedTextStyle}" FontSize="12" />
+                        <TextBlock Text="{Binding State.PendingSwitchDisplay}" FontSize="20" FontWeight="SemiBold" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardStyle}" Width="230" Margin="0,0,14,14">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource LibraryGames}" Style="{StaticResource MutedTextStyle}" FontSize="12" />
+                        <TextBlock Text="{Binding State.Games.Count}" FontSize="22" FontWeight="SemiBold" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardStyle}" Width="230" Margin="0,0,14,14">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource SuccessfulSwitches}" Style="{StaticResource MutedTextStyle}" FontSize="12" />
+                        <TextBlock Text="{Binding State.SuccessfulSwitchCount}" FontSize="22" FontWeight="SemiBold" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,4,0,0">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource RecentActivity}" Style="{StaticResource SectionHeadingStyle}" />
+                    <ItemsControl ItemsSource="{Binding State.RecentActivities}" Margin="0,10,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,5">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="120" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Timestamp, StringFormat={}{0:dd.MM. HH:mm}}" Style="{StaticResource MutedTextStyle}" FontSize="11" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Message}" FontSize="12" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

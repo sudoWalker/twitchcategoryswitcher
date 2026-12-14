@@ -1,0 +1,30 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Color x:Key="WindowColor">#0B1020</Color>
+    <Color x:Key="SidebarColor">#0E1426</Color>
+    <Color x:Key="SurfaceColor">#151D30</Color>
+    <Color x:Key="SurfaceRaisedColor">#1D2840</Color>
+    <Color x:Key="BorderColor">#2B3650</Color>
+    <Color x:Key="TextPrimaryColor">#F4F6FC</Color>
+    <Color x:Key="TextSecondaryColor">#A5B0C7</Color>
+    <Color x:Key="TextMutedColor">#76829C</Color>
+    <Color x:Key="TwitchColor">#A970FF</Color>
+    <Color x:Key="TwitchHoverColor">#BD92FF</Color>
+    <Color x:Key="SteamColor">#58A6D8</Color>
+    <Color x:Key="SuccessColor">#58D6A4</Color>
+    <Color x:Key="WarningColor">#F3BE6A</Color>
+
+    <SolidColorBrush x:Key="WindowBrush" Color="{StaticResource WindowColor}" />
+    <SolidColorBrush x:Key="SidebarBrush" Color="{StaticResource SidebarColor}" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
+    <SolidColorBrush x:Key="SurfaceRaisedBrush" Color="{StaticResource SurfaceRaisedColor}" />
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}" />
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMutedColor}" />
+    <SolidColorBrush x:Key="TwitchBrush" Color="{StaticResource TwitchColor}" />
+    <SolidColorBrush x:Key="TwitchHoverBrush" Color="{StaticResource TwitchHoverColor}" />
+    <SolidColorBrush x:Key="SteamBrush" Color="{StaticResource SteamColor}" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}" />
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}" />
+</ResourceDictionary>

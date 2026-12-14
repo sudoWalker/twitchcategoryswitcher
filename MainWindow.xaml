@@ -1,0 +1,149 @@
+﻿<Window x:Class="TwitchCategorySwitcher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TwitchCategorySwitcher" Icon="twcategory.ico" Width="1280" Height="800"
+        MinWidth="960" MinHeight="620" WindowStartupLocation="CenterScreen">
+    <Grid Background="{DynamicResource WindowBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="224" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="38" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.RowSpan="2" Grid.Column="0" Background="{DynamicResource SidebarBrush}"
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="16,20,16,14">
+                <StackPanel DockPanel.Dock="Top">
+                    <StackPanel Orientation="Horizontal" Margin="9,0,0,24">
+                        <Image Width="34" Height="34" Source="twitchcategoryswitcher.png" Stretch="Uniform" />
+                        <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="TWITCH" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TwitchBrush}" />
+                            <TextBlock Text="CATEGORY SWITCHER" FontSize="10" FontWeight="SemiBold" />
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Text="{DynamicResource NavigationLabel}" Style="{StaticResource EyebrowTextStyle}" Margin="12,0,0,8" />
+                    <RadioButton Style="{StaticResource NavButtonStyle}" GroupName="Pages" IsChecked="True"
+                                 Command="{Binding NavigateCommand}" CommandParameter="Dashboard" ToolTip="{DynamicResource PageDashboardDescription}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE80F;" FontFamily="Segoe MDL2 Assets" FontSize="17" Width="29" />
+                            <TextBlock Text="{DynamicResource PageDashboard}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource NavButtonStyle}" GroupName="Pages"
+                                 Command="{Binding NavigateCommand}" CommandParameter="SteamLibrary" ToolTip="{DynamicResource PageSteamLibraryDescription}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE8F1;" FontFamily="Segoe MDL2 Assets" FontSize="17" Width="29" />
+                            <TextBlock Text="{DynamicResource PageSteamLibrary}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource NavButtonStyle}" GroupName="Pages"
+                                 Command="{Binding NavigateCommand}" CommandParameter="CustomGames" ToolTip="{DynamicResource PageCustomGamesDescription}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE7FC;" FontFamily="Segoe MDL2 Assets" FontSize="17" Width="29" />
+                            <TextBlock Text="{DynamicResource PageCustomGames}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource NavButtonStyle}" GroupName="Pages"
+                                 Command="{Binding NavigateCommand}" CommandParameter="SwitchRules" ToolTip="{DynamicResource PageSwitchRulesDescription}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="17" Width="29" />
+                            <TextBlock Text="{DynamicResource PageSwitchRules}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource NavButtonStyle}" GroupName="Pages"
+                                 Command="{Binding NavigateCommand}" CommandParameter="Behavior" ToolTip="{DynamicResource PageBehaviorDescription}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE9D9;" FontFamily="Segoe MDL2 Assets" FontSize="17" Width="29" />
+                            <TextBlock Text="{DynamicResource PageBehavior}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource NavButtonStyle}" GroupName="Pages"
+                                 Command="{Binding NavigateCommand}" CommandParameter="Favorites" ToolTip="{DynamicResource PageFavoritesDescription}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE734;" FontFamily="Segoe MDL2 Assets" FontSize="17" Width="29" />
+                            <TextBlock Text="{DynamicResource PageFavorites}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource NavButtonStyle}" GroupName="Pages"
+                                 Command="{Binding NavigateCommand}" CommandParameter="ActivityLog" ToolTip="{DynamicResource PageActivityLogDescription}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE81C;" FontFamily="Segoe MDL2 Assets" FontSize="17" Width="29" />
+                            <TextBlock Text="{DynamicResource PageActivityLog}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+                    <Separator Margin="10,14" Background="{DynamicResource BorderBrush}" />
+                    <RadioButton Style="{StaticResource NavButtonStyle}" GroupName="Pages"
+                                 Command="{Binding NavigateCommand}" CommandParameter="Accounts" ToolTip="{DynamicResource PageAccountsDescription}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="17" Width="29" />
+                            <TextBlock Text="{DynamicResource PageAccounts}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource NavButtonStyle}" GroupName="Pages"
+                                 Command="{Binding NavigateCommand}" CommandParameter="Settings" ToolTip="{DynamicResource PageSettingsDescription}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="17" Width="29" />
+                            <TextBlock Text="{DynamicResource PageSettings}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+                <Border DockPanel.Dock="Bottom" Background="{DynamicResource SurfaceBrush}" CornerRadius="10" Padding="12" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource MonitoringLabel}" Style="{StaticResource EyebrowTextStyle}" />
+                        <TextBlock Text="{Binding State.MonitoringDisplayName}" Margin="0,5,0,0" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding State.StatusMessage}" Style="{StaticResource MutedTextStyle}" FontSize="11" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Border>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Column="1" Grid.Row="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="86" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="28,16">
+                <Grid>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding PageTitle}" Style="{StaticResource PageHeadingStyle}" />
+                        <TextBlock Text="{Binding PageDescription}" Style="{StaticResource MutedTextStyle}" FontSize="12" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Border Background="{DynamicResource SurfaceRaisedBrush}" CornerRadius="8" Padding="12,6" MaxWidth="280">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource CurrentTwitchCategory}" FontSize="9"
+                                           Foreground="{DynamicResource TextMutedBrush}" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding State.CategoryDisplayName}" FontSize="12" FontWeight="SemiBold"
+                                           TextTrimming="CharacterEllipsis" ToolTip="{Binding State.CategoryDisplayName}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Background="{DynamicResource SurfaceRaisedBrush}" CornerRadius="8" Padding="12,6" Margin="10,0,0,0"
+                                Visibility="{Binding State.Settings.TestMode, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <TextBlock Text="{DynamicResource PreviewBadge}" FontSize="11" Foreground="{DynamicResource TwitchBrush}" FontWeight="SemiBold" />
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <ContentControl Grid.Row="1" Content="{Binding CurrentPage}" />
+        </Grid>
+
+        <Border Grid.Column="1" Grid.Row="1" BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="0,1,0,0" Background="{DynamicResource SidebarBrush}" Padding="27,0">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="7" Height="7" Fill="{DynamicResource TextMutedBrush}" Margin="0,0,8,0" />
+                    <TextBlock Text="{Binding State.MonitoringDisplayName}" Style="{StaticResource MutedTextStyle}" FontSize="11" />
+                    <TextBlock Text="  •  " Style="{StaticResource MutedTextStyle}" FontSize="11" />
+                    <TextBlock Text="{DynamicResource ConnectionOffline}" Style="{StaticResource MutedTextStyle}" FontSize="11" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource VersionLabel}" Style="{StaticResource MutedTextStyle}" FontSize="11" Margin="0,0,4,0" />
+                    <TextBlock Text="{Binding Version}" Style="{StaticResource MutedTextStyle}" FontSize="11" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

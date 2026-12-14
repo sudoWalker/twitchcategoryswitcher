@@ -1,0 +1,289 @@
+<UserControl x:Class="TwitchCategorySwitcher.Views.SteamLibraryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:TwitchCategorySwitcher.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28,24,28,30">
+            <Border Style="{StaticResource CardStyle}" Padding="16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource SearchGames}" Style="{StaticResource MutedTextStyle}" FontSize="11" Margin="0,0,0,6" />
+                        <TextBox Style="{StaticResource FieldTextBoxStyle}" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                 ToolTip="{DynamicResource SearchGames}" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Content="{DynamicResource RefreshLibrary}" Style="{StaticResource PrimaryButtonStyle}"
+                            Command="{Binding RefreshLibraryCommand}" ToolTip="{DynamicResource RefreshLibrary}" VerticalAlignment="Bottom" />
+                </Grid>
+            </Border>
+            <Grid Margin="0,17,0,12">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <CheckBox Content="{DynamicResource InstalledOnly}" IsChecked="{Binding InstalledOnly}"
+                              Style="{StaticResource ToolbarCheckStyle}" ToolTip="{DynamicResource InstalledOnly}" />
+                    <CheckBox Content="{DynamicResource UnmappedOnly}" IsChecked="{Binding UnmappedOnly}"
+                              Style="{StaticResource ToolbarCheckStyle}" ToolTip="{DynamicResource UnmappedOnly}" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="{DynamicResource GridView}" Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding ShowGridCommand}" IsEnabled="{Binding IsGridView, Converter={StaticResource InverseBooleanConverter}}"
+                            Margin="0,0,7,0" ToolTip="{DynamicResource GridView}" />
+                    <Button Content="{DynamicResource ListView}" Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding ShowListCommand}" IsEnabled="{Binding IsGridView}" ToolTip="{DynamicResource ListView}" />
+                </StackPanel>
+            </Grid>
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16"
+                    Visibility="{Binding HasSelectedGame, Converter={StaticResource BoolToVisibilityConverter}}">
+                <StackPanel>
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource CategoryMappingHeading}" Style="{StaticResource SectionHeadingStyle}" />
+                            <TextBlock Text="{Binding SelectedGame.Name}" Style="{StaticResource MutedTextStyle}" FontSize="12" Margin="0,4,0,0" />
+                        </StackPanel>
+                        <Button Content="&#xE711;" FontFamily="Segoe MDL2 Assets" Style="{StaticResource SecondaryButtonStyle}"
+                                HorizontalAlignment="Right" Command="{Binding CloseGameMappingCommand}"
+                                ToolTip="{DynamicResource Close}" />
+                    </Grid>
+                    <TextBlock Text="{DynamicResource GameMappingHint}" Style="{StaticResource MutedTextStyle}"
+                               FontSize="11" Margin="0,10,0,12" TextWrapping="Wrap" />
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="10" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <TextBox Text="{Binding CategoryQuery, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource FieldTextBoxStyle}" ToolTip="{DynamicResource SearchTwitchCategory}" />
+                        <Button Grid.Column="2" Content="{DynamicResource SearchTwitchCategory}"
+                                Command="{Binding SearchGameCategoriesCommand}" Style="{StaticResource SecondaryButtonStyle}" />
+                    </Grid>
+                    <ComboBox Height="40" Margin="0,8,0,0" ItemsSource="{Binding CategoryResults}"
+                              SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
+                              ToolTip="{DynamicResource NoGameTargetCategory}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate><TextBlock Text="{Binding Name}" /></DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Text="{Binding CategorySearchStatus}" Style="{StaticResource MutedTextStyle}"
+                               FontSize="11" Margin="0,6,0,0" TextWrapping="Wrap" />
+                    <DockPanel Margin="0,12,0,0">
+                        <CheckBox Content="{DynamicResource AutomaticSwitching}"
+                                  IsChecked="{Binding SelectedGameAutomaticSwitchingEnabled}"
+                                  Style="{StaticResource ToolbarCheckStyle}" VerticalAlignment="Center" />
+                        <Button Content="{DynamicResource SaveMapping}" Command="{Binding SaveGameMappingCommand}"
+                                Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Right" />
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <StackPanel>
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource CoverSuggestionsHeading}" Style="{StaticResource SectionHeadingStyle}" />
+                            <TextBlock Text="{DynamicResource CoverSuggestionsHint}" Style="{StaticResource MutedTextStyle}"
+                                       FontSize="11" Margin="0,5,0,0" />
+                        </StackPanel>
+                        <Button Content="{DynamicResource FindCoverSuggestions}" Command="{Binding FindCoverSuggestionsCommand}"
+                                IsEnabled="{Binding State.HasTwitchAccount}" Style="{StaticResource SecondaryButtonStyle}"
+                                HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <TextBlock Text="{Binding SuggestionStatus}" Style="{StaticResource MutedTextStyle}"
+                               FontSize="11" Margin="0,10,0,0" />
+                    <ItemsControl ItemsSource="{Binding Suggestions}" Margin="0,8,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{DynamicResource SurfaceRaisedBrush}" CornerRadius="8" Padding="10" Margin="0,0,0,7">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="45" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Image Source="{Binding CoverUrl}" Width="36" Height="48" Stretch="UniformToFill" />
+                                        <StackPanel Grid.Column="1" Margin="10,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Game.Name}" FontWeight="SemiBold" />
+                                            <TextBlock Text="{Binding Category.Name}" Style="{StaticResource MutedTextStyle}" FontSize="11" />
+                                        </StackPanel>
+                                        <Button Grid.Column="2" Content="{DynamicResource AcceptCoverSuggestion}"
+                                                Style="{StaticResource PrimaryButtonStyle}" VerticalAlignment="Center"
+                                                Command="{Binding DataContext.AcceptCoverSuggestionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardStyle}" Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibilityConverter}}">
+                <controls:EmptyState Icon="&#xE8F1;" Heading="{DynamicResource LibraryEmpty}"
+                                     Detail="{DynamicResource LibraryEmptyDescription}" />
+            </Border>
+            <ItemsControl ItemsSource="{Binding FilteredGames}">
+                <ItemsControl.Style>
+                    <Style TargetType="{x:Type ItemsControl}">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsGridView}" Value="True"><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ItemsControl.Style>
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardStyle}" Width="194" Margin="0,0,13,13">
+                            <StackPanel>
+                                <Border Height="186" Background="{DynamicResource SurfaceRaisedBrush}" CornerRadius="8" Margin="0,0,0,13">
+                                    <Grid>
+                                        <TextBlock Text="&#xE8B7;" FontFamily="Segoe MDL2 Assets" FontSize="27"
+                                                   Foreground="{DynamicResource SteamBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <Image Source="{Binding DisplayImageUrl}" Width="140" Height="186" Stretch="UniformToFill"
+                                               HorizontalAlignment="Center" />
+                                    </Grid>
+                                </Border>
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{Binding AppId, StringFormat=App ID {0}}" Style="{StaticResource MutedTextStyle}" FontSize="11" Margin="0,4,0,0" />
+                                <Button Content="{DynamicResource MapCategory}" Style="{StaticResource SecondaryButtonStyle}"
+                                        Command="{Binding DataContext.SelectGameCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}" Margin="0,9,0,0" ToolTip="{DynamicResource MapCategoryHint}" />
+                                <TextBlock Text="{Binding TwitchCategory, TargetNullValue=—}" Style="{StaticResource MutedTextStyle}" FontSize="11" Margin="0,6,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <ItemsControl ItemsSource="{Binding FilteredGames}">
+                <ItemsControl.Style>
+                    <Style TargetType="{x:Type ItemsControl}">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsGridView}" Value="False"><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ItemsControl.Style>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardStyle}" Padding="13" Margin="0,0,0,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="44" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid Width="40" Height="55" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE8B7;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                               Foreground="{DynamicResource SteamBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <Image Source="{Binding DisplayImageUrl}" Width="40" Height="55" Stretch="UniformToFill" />
+                                </Grid>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding AppId, StringFormat=App ID {0}}" Style="{StaticResource MutedTextStyle}" FontSize="11" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="2" Text="{Binding IsInstalled}" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="3" Text="{Binding TwitchCategory, TargetNullValue=—}" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center" />
+                                <Button Grid.Column="4" Content="{DynamicResource MapCategory}" Style="{StaticResource SecondaryButtonStyle}"
+                                        Command="{Binding DataContext.SelectGameCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}" ToolTip="{DynamicResource MapCategoryHint}" Margin="8,0,0,0" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Border Style="{StaticResource CardStyle}" Margin="0,8,0,16">
+                <Grid>
+                    <TextBlock Text="{DynamicResource CustomGamesInLibraryHeading}" Style="{StaticResource SectionHeadingStyle}"
+                               VerticalAlignment="Center" />
+                    <Button Content="{DynamicResource AddCustomGame}" Command="{Binding CustomGames.AddGameCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Right"
+                            ToolTip="{DynamicResource AddCustomGameHint}" />
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource CardStyle}"
+                    Visibility="{Binding CustomGames.State.Settings.CustomGames.Count, Converter={StaticResource ZeroCountVisibilityConverter}}">
+                <controls:EmptyState Icon="&#xE7FC;" Heading="{DynamicResource CustomGamesEmpty}"
+                                     Detail="{DynamicResource CustomGamesDescription}" />
+            </Border>
+            <ItemsControl ItemsSource="{Binding CustomGames.State.Settings.CustomGames}">
+                <ItemsControl.Style>
+                    <Style TargetType="{x:Type ItemsControl}">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsGridView}" Value="True"><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ItemsControl.Style>
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardStyle}" Width="194" Margin="0,0,13,13">
+                            <StackPanel>
+                                <Border Height="186" Background="{DynamicResource SurfaceRaisedBrush}" CornerRadius="8" Margin="0,0,0,13">
+                                    <Grid>
+                                        <TextBlock Text="&#xE7FC;" FontFamily="Segoe MDL2 Assets" FontSize="27"
+                                                   Foreground="{DynamicResource SteamBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <Image Source="{Binding ThumbnailPath}" Width="140" Height="186" Stretch="UniformToFill"
+                                               HorizontalAlignment="Center" />
+                                        <Button Width="30" Height="30" Padding="0" Content="&#xE74D;"
+                                                FontFamily="Segoe MDL2 Assets" Style="{StaticResource SecondaryButtonStyle}"
+                                                HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,7,7,0"
+                                                ToolTip="{DynamicResource RemoveCustomGameHint}"
+                                                Command="{Binding DataContext.CustomGames.RemoveGameCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}" />
+                                        <Button Width="30" Height="30" Padding="0" Content="&#xE8A5;"
+                                                FontFamily="Segoe MDL2 Assets" Style="{StaticResource SecondaryButtonStyle}"
+                                                HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,7,7"
+                                                ToolTip="{DynamicResource AddThumbnailHint}"
+                                                Command="{Binding DataContext.CustomGames.AddThumbnailCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}" />
+                                    </Grid>
+                                </Border>
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{Binding ExecutablePath}" Style="{StaticResource MutedTextStyle}" FontSize="11"
+                                           Margin="0,4,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding ExecutablePath}" />
+                                <TextBlock Text="{Binding TwitchCategoryName, TargetNullValue=—}" Style="{StaticResource MutedTextStyle}"
+                                           FontSize="11" Margin="0,6,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <ItemsControl ItemsSource="{Binding CustomGames.State.Settings.CustomGames}">
+                <ItemsControl.Style>
+                    <Style TargetType="{x:Type ItemsControl}">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsGridView}" Value="False"><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ItemsControl.Style>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardStyle}" Padding="12" Margin="0,0,0,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="48" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <Grid Width="40" Height="55" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE7FC;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="{DynamicResource SteamBrush}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <Image Source="{Binding ThumbnailPath}" Width="40" Height="55" Stretch="UniformToFill" />
+                                </Grid>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding TwitchCategoryName, TargetNullValue=—}" Style="{StaticResource MutedTextStyle}" FontSize="11" />
+                                </StackPanel>
+                                <Button Grid.Column="2" Content="{DynamicResource AddThumbnail}" Style="{StaticResource SecondaryButtonStyle}"
+                                        Command="{Binding DataContext.CustomGames.AddThumbnailCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}" Margin="8,0" ToolTip="{DynamicResource AddThumbnailHint}" />
+                                <Button Grid.Column="3" Content="{DynamicResource Remove}" Style="{StaticResource SecondaryButtonStyle}"
+                                        Command="{Binding DataContext.CustomGames.RemoveGameCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
