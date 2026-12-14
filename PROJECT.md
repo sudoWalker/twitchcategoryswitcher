@@ -23,4 +23,4 @@ Monitoring startet nur per Nutzeraktion. Auf der Seite „Verhalten“ kann eine
 
 Ein fremder Prozess erlaubt keine zuverlässige Unterscheidung zwischen regulärem Ende und Absturz. Zustände wie `Game Crashed`, `Game Minimized` und Verbindungsabbrüche sind sichtbar, aber für automatische Regeln nicht freigeschaltet. Steam-Bibliothek und Profil können durch private Profile, API-Key-Berechtigungen oder Netzwerkfehler eingeschränkt sein. Browser-Login, API-Aktionen, GUI, Tray, Autostart, Spielidentifikation und Ressourcenverbrauch sind vom Nutzer praktisch zu prüfen; der Agent startet die EXE und Tests nicht.
 
-`Build.bat` erstellt einen self-contained Windows-x64-Release in `Build/`. Installer werden nicht erstellt. Öffentliche Releases erfolgen nur auf ausdrückliche Nutzeranweisung.
+Die Standardsprache ist Englisch; Deutsch ist in den Einstellungen weiterhin verfügbar. `Build.bat` erstellt einen self-contained Windows-x64-Release in `Build/`. Installer werden nicht erstellt. Öffentliche Releases erfolgen nur auf ausdrückliche Nutzeranweisung.

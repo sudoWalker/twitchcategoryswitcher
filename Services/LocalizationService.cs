@@ -6,7 +6,7 @@ public sealed class LocalizationService
 {
     private const string DictionaryPrefix = "Localization/Strings.";
 
-    public string CurrentLanguage { get; private set; } = "de";
+    public string CurrentLanguage { get; private set; } = "en";
 
     public event EventHandler? LanguageChanged;
 

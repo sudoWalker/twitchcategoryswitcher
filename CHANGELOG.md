@@ -2,6 +2,7 @@
 
 ## 1.0.0 - 2026-12-14
 
+- Englisch ist jetzt die Standardsprache für neue Installationen und neue Einstellungsprofile; Deutsch kann weiterhin in den Einstellungen ausgewählt werden.
 - Automatischer Kategorienwechsel ist für Steam-Spiele und eigene Spiele standardmäßig aktiviert. Bisher gespeicherte deaktivierte Spielzuordnungen sowie eigene Spiele werden beim Start einmalig auf „Ein“ gesetzt; neue automatische Cover-Zuordnungen starten ebenfalls mit aktivierter Automatik.
 - Der Spielmonitor führt beim Aktivieren sofort eine Erkennung aus und wartet nicht erst das nächste Polling-Intervall ab. Steam-Spiele können zusätzlich anhand eines eindeutigen Prozessnamens erkannt werden, wenn Windows den EXE-Pfad nicht freigibt.
 - Wird die automatische Zuordnung für ein bereits laufendes Steam-Spiel aktiviert und gespeichert, wertet die App dessen Startregel sofort erneut aus.

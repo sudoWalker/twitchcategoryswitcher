@@ -3,7 +3,7 @@ namespace TwitchCategorySwitcher.Models;
 public sealed class AppSettings
 {
     public int SchemaVersion { get; set; } = 1;
-    public string Language { get; set; } = "de";
+    public string Language { get; set; } = "en";
     public string Theme { get; set; } = "dark";
     public string TwitchClientId { get; set; } = string.Empty;
     public string TwitchRedirectUri { get; set; } = "http://localhost:17642/twitch/";
